@@ -452,8 +452,180 @@ nav button{white-space:nowrap}
  #photo-viewer output{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 14px)}
  #photo-viewer .pv-close{top:max(10px,env(safe-area-inset-top));right:12px}
 }
+
+/* Language capsule and island arrival */
+#language-switcher{display:flex;gap:2px;padding:3px;border:1px solid #ffffffb8;border-radius:999px;background:#fff9e9e8;box-shadow:0 6px 18px #19333120;backdrop-filter:blur(8px)}
+#language-switcher button{min-width:31px;padding:6px 8px;border-radius:999px;color:#154643;font-size:12px;line-height:1;letter-spacing:.02em}
+#language-switcher button:hover,#language-switcher button.active{background:#154643;color:#fff9e5}
+#arrival-screen{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:linear-gradient(180deg,#0c4c58 0%,#267d83 42%,#83c8c2 100%);color:#fff8e9;transition:opacity .9s ease,visibility .9s ease}
+#arrival-screen.arrived{opacity:0;visibility:hidden;pointer-events:none}
+.arrival-sky{position:absolute;inset:0;opacity:.5;background:radial-gradient(ellipse at 50% 68%,#ddf1d5 0 5%,transparent 28%),linear-gradient(180deg,transparent 0 53%,#85c9c2 54% 55%,#5aa3a0 56% 100%)}
+.arrival-sky:after{content:"";position:absolute;left:-10%;right:-10%;bottom:21%;height:1px;background:#e8f4d8aa;box-shadow:0 14px #e8f4d855,0 28px #e8f4d833,0 42px #e8f4d822;transform:skewY(-1deg)}
+.arrival-sky span{position:absolute;border-radius:50%;background:#ffffff22;filter:blur(1px)}
+.arrival-sky span:nth-child(1){width:170px;height:28px;left:14%;top:23%}.arrival-sky span:nth-child(2){width:260px;height:34px;right:8%;top:31%}.arrival-sky span:nth-child(3){width:120px;height:22px;left:38%;top:13%}
+.arrival-content{position:relative;z-index:1;width:min(420px,82vw);text-align:center;text-shadow:0 2px 18px #0b424877;animation:arrival-rise 1.2s ease both}
+.arrival-boat{font-size:42px;line-height:1;margin-bottom:22px;animation:arrival-sail 2.6s ease-in-out infinite}
+.arrival-title{font:italic 30px/1 Baskerville,Georgia,serif;letter-spacing:.08em;margin-bottom:18px}
+#arrival-copy{font-size:15px;letter-spacing:.16em}
+.arrival-progress{height:3px;margin:24px auto 10px;overflow:hidden;background:#ffffff55;border-radius:99px}
+.arrival-progress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:#fff8e9;border-radius:inherit}
+.arrival-percent{font:12px/1 Georgia,serif;letter-spacing:.16em}
+@keyframes arrival-sail{0%,100%{transform:translate3d(-7px,0,0) rotate(-2deg)}50%{transform:translate3d(7px,-5px,0) rotate(2deg)}}
+@keyframes arrival-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.arrival-title{font-size:27px}#arrival-copy{font-size:13px}}
+/* English layout refinements */
+/* The controls share one header row. Leave room for map labels beneath it. */
+header{z-index:4;gap:10px}
+.town-actions{display:flex;gap:12px;align-items:center;flex:none}
+#language-switcher{position:static;pointer-events:auto;align-items:center;gap:1px;filter:none}
+#language-switcher button{font:600 13px/1.1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;min-width:34px;height:32px;padding:0 8px}
+#reset{white-space:nowrap;min-height:40px;font-size:14px;padding:10px 18px}
+#hint{max-width:calc(100vw - 24px);line-height:1.45;text-wrap:balance}
+footer nav{max-width:calc(100vw - 16px);align-items:center}
+footer nav button{padding-inline:clamp(6px,1.7vw,18px)}
+@media(max-width:760px){
+ .town-actions{gap:7px}
+ #language-switcher button{min-width:32px;height:30px}
+ #reset{font-size:13px;padding:8px 12px;min-height:36px}
+}
+@media(max-width:600px){
+ header{inset:14px 12px auto;gap:4px}
+ header h1{font-size:clamp(24px,7.7vw,31px)}
+ header small{font-size:10px;letter-spacing:1px;margin-left:1px}
+ #reset{position:fixed;top:68px;right:94px;min-height:36px;width:36px;padding:0;font-size:0;display:grid;place-content:center}
+ #reset:before{content:"↺";font:21px/1 Arial,sans-serif}
+ #zoom{top:68px;right:12px;bottom:auto}
+ footer nav{gap:1px;padding:4px}
+ footer nav button{font-size:clamp(11px,3vw,13px);padding:10px clamp(2px,calc(10vw - 30px),12px)}
+}
+@media(max-height:520px) and (min-width:601px){#zoom{top:58px;right:16px;bottom:auto}}
+@media(max-width:600px) and (max-height:520px){#zoom,#reset{top:56px}}
+html[lang=en] body{font-family:"Helvetica Neue",Arial,sans-serif}
+html[lang=en] header small{letter-spacing:.065em}
+html[lang=en] #arrival-copy{letter-spacing:.055em}
+html[lang=en] footer nav button{font-weight:500;font-size:14px}
+html[lang=en] #pins button{font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:0}
+html[lang=en] #hint{font-size:13px}
+@media(max-width:600px){
+ html[lang=en] header small{letter-spacing:.02em}
+ html[lang=en] footer nav button{font-size:clamp(11.5px,3.25vw,13px);padding-inline:clamp(5px,calc(8vw - 19px),14px)}
+ html[lang=en] #hint{font-size:clamp(11px,3vw,12px);padding-inline:8px}
+ html[lang=en] #pins button{font-size:12px;padding:7px 9px}
+}
+/* Profile. The date stays with the degree, independent of the school name. */
+html[lang=en] #profile{font-family:"Helvetica Neue",Arial,sans-serif}
+html[lang=en] .bio{min-width:0}
+html[lang=en] .bio-label{letter-spacing:.11em;padding-right:30px}
+html[lang=en] .bio h2{row-gap:3px}
+html[lang=en] .bio h2 span{letter-spacing:0;font:500 16px/1.4 "Helvetica Neue",Arial,sans-serif}
+html[lang=en] .bio-intro{line-height:1.55;text-wrap:pretty}
+html[lang=en] .bio-intro span,html[lang=en] .courses span span{display:inline;white-space:normal}
+html[lang=en] .studies h3 i,html[lang=en] .log-tools caption span,html[lang=en] .info-copy h4 i{display:none}
+html[lang=en] .studies h3{font:italic 21px/1.25 Georgia,serif;letter-spacing:0}
+html[lang=en] .school{grid-template-columns:clamp(42px,5vw,52px) minmax(0,1fr);gap:3px 13px;padding:14px 0}
+html[lang=en] .school img{grid-area:1/1/4/2;align-self:start}
+html[lang=en] .school h4{grid-area:1/2;min-width:0;display:block;font-size:17px;white-space:normal;line-height:1.35;text-wrap:pretty}
+html[lang=en] .school h4 span{display:inline-block;white-space:nowrap;vertical-align:middle;font-size:10px;padding-inline:5px}
+html[lang=en] .degree{grid-area:2/2;display:block;font-size:14px;line-height:1.45}
+html[lang=en] .degree span{display:inline-block;white-space:normal}
+html[lang=en] .degree span:before{content:"·";display:inline;background:none;margin:0 6px}
+html[lang=en] .study-dates{grid-area:3/2;justify-self:start;font-size:12px}
+html[lang=en] .courses{grid-row:4;display:block;font-size:13px;line-height:1.55;text-wrap:pretty}
+html[lang=en] .courses b{margin-right:6px}
+html[lang=en] .courses b:after{content:" ·"}
+@media(max-width:820px){
+ html[lang=en] .school h4{font-size:16px}
+ html[lang=en] .school{column-gap:10px}
+ html[lang=en] .degree span{display:block}
+ html[lang=en] .degree span:before{display:none}
+}
+@media(max-width:690px){html[lang=en] .bio-label{padding-right:0}}
+/* Career Post */
+html[lang=en] #press .newsprint{min-height:0;container-type:inline-size}
+html[lang=en] #press .masthead{grid-template-columns:17% minmax(0,1fr) 17%;gap:0}
+html[lang=en] #press .headline{min-width:0}
+html[lang=en] #press .headline div{font-size:clamp(23px,7vw,58px);font-size:min(7.15cqi,58px)}
+html[lang=en] #press .headline h2{font:600 clamp(10px,1.9cqi,14px)/1.35 "Helvetica Neue",Arial,sans-serif;letter-spacing:.11em;text-indent:0;text-transform:uppercase;gap:1.4cqi}
+html[lang=en] #press .headline h2:before,html[lang=en] #press .headline h2:after{width:4cqi}
+html[lang=en] #press .story{min-width:0}
+html[lang=en] #press .story h3{display:block;font:700 clamp(16px,2vw,20px)/1.28 "Helvetica Neue",Arial,sans-serif;text-wrap:pretty;min-width:0}
+html[lang=en] #press .story h3 span{display:block;margin-top:4px;font-size:15px;font-weight:500;color:#8c422f}
+html[lang=en] #press .story h3 span:before{display:none}
+html[lang=en] #press .story em{display:block;margin-top:3px;font:italic 13px Georgia,serif}
+html[lang=en] #press .story p{text-align:left;line-height:1.6;text-wrap:pretty}
+html[lang=en] #press .period{font:600 12px/1.45 "Helvetica Neue",Arial,sans-serif}
+@media(max-width:700px){
+ html[lang=en] #press .dispatch{grid-template-columns:clamp(60px,18vw,95px) minmax(0,1fr)}
+ html[lang=en] #press .story h3 span{font-size:13px}
+ html[lang=en] #press .period{font-size:11px}
+}
+@media(max-width:390px){
+ html[lang=en] #press .headline h2{letter-spacing:.06em}
+ html[lang=en] #press .story h3{font-size:15px}
+ html[lang=en] #press .chronicle li{padding-left:22px}
+ html[lang=en] #press .dispatch{padding:11px;column-gap:8px}
+}
+/* Journal and photography */
+html[lang=en] #journal{--book-font:Baskerville,Georgia,serif}
+html[lang=en] .log-bar span{letter-spacing:.04em}
+html[lang=en] .log-bar button{flex:none}
+html[lang=en] .log-pages{font-size:15px;--leading:26px}
+html[lang=en] .log-title h2{font-size:clamp(24px,4vw,35px);letter-spacing:-.02em;line-height:1.15}
+html[lang=en] .log-pages h3{font-size:clamp(17px,3vw,21px);line-height:1.25;text-wrap:pretty}
+html[lang=en] .log-tools caption{letter-spacing:.015em;font:italic 19px Georgia,serif}
+html[lang=en] .log-tools{table-layout:fixed;overflow-wrap:anywhere}
+html[lang=en] #photos .light-title{gap:3%}
+html[lang=en] #photos .light-title h2{font:600 clamp(11px,1.95cqi,15px)/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+html[lang=en] #photos .light-title h2:before{width:2em}
+html[lang=en] #photos #photos-intro{font-family:Georgia,serif;letter-spacing:0;margin-left:clamp(33px,5.85cqi,45px)}
+@media(max-width:700px){
+ html[lang=en] .log-title{display:flex;gap:10px}
+ html[lang=en] .log-coast{position:static;width:24%}
+ html[lang=en] #journal-subtitle{max-width:none;font-size:15px}
+ html[lang=en] .log-pages{font-size:14px;--leading:24px}
+ html[lang=en] #photos #photos-intro{margin-left:0}
+}
+@media(max-width:380px){html[lang=en] .log-bar i{display:none}}
+/* Project desktop, window controls and interactive pet */
+html[lang=en] #atelier{font-family:"Helvetica Neue",Arial,sans-serif}
+html[lang=en] #atelier #os-name,html[lang=en] .os-kicker{letter-spacing:0}
+html[lang=en] .apps span{max-width:96%;white-space:normal;line-height:1.2;text-wrap:balance}
+html[lang=en] .info-copy{min-width:0}
+html[lang=en] .info-copy p,html[lang=en] #atelier .mao-guide dd{line-height:1.6;text-wrap:pretty}
+html[lang=en] #atelier .visit-log{white-space:normal;max-width:100%}
+html[lang=en] .dog-say{max-width:94%;text-align:center}
+html[lang=en] #app-name{min-width:0;text-wrap:balance}
+html[lang=en] .menu-os button,html[lang=en] .window-bar :is(button,a){flex:none}
+@media(max-width:460px){
+ html[lang=en] #atelier .menu-os time{display:none}
+ html[lang=en] #atelier .exit-os{margin-left:auto}
+ html[lang=en] #atelier .back-os,html[lang=en] #atelier .os-link{padding-inline:5px}
+ html[lang=en] #atelier .window-bar{gap:5px}
+ html[lang=en] #atelier .os-story{display:flex;flex-direction:column}
+ html[lang=en] #atelier .info-copy{width:100%}
+}
+@media(max-width:360px){html[lang=en] .menu-os b{display:none}}
+
+html[lang=en] #press .headline{width:100%;text-align:center}
+html[lang=en] #press .headline h2:before,html[lang=en] #press .headline h2:after{flex-shrink:1}
+html[lang=en] #photos .light-title div[lang=en]{font-size:min(7.55cqi,65px)}
+html[lang=en] .bio-intro{overflow-wrap:break-word}
+html[lang=en] .site-status{flex-wrap:wrap}
+html[lang=en] .site-status span{flex:1;min-width:0}
+@media(max-width:375px){
+ html[lang=en] #journal-subtitle{font-size:14px}
+ html[lang=en] #press .headline h2{font-size:9px}
+ html[lang=en] .school h4{font-size:15px}
+ html[lang=en] .bio h2 span{font-size:14px}
+}
+#pins button:not(#log-pin):after{left:calc(var(--pin-tip,50%) - 7px)}
+html[lang=en] #press .stamp text[y="76"]{font-size:7px;letter-spacing:.3px}
 </style></head><body>
-<header><div><h1>Sylvia’s Town</h1><small>蒙思羽　/　我的海滨小镇</small></div><button id="reset">↺　全镇视角</button></header>
+<header><div><h1>Sylvia’s Town</h1><small>蒙思羽　/　我的海滨小镇</small></div><section class="town-actions"><div id="language-switcher" role="group" aria-label="语言">
+<button type="button" data-locale="zh-CN" lang="zh-CN" aria-label="简体中文">简</button>
+<button type="button" data-locale="zh-TW" lang="zh-TW" aria-label="繁體中文">繁</button>
+<button type="button" data-locale="en" lang="en" aria-label="English">EN</button>
+</div><button id="reset">↺　全镇视角</button></section></header>
 <div id="pins">
  <button id="log-pin" hidden aria-haspopup="dialog" aria-controls="journal" title="造岛日记">
   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 19 6 12 15 3a4.5 4.5 0 0 1 6 6l-4 4h-4l2 2-3 3zM2 22 17 7M10 14v-3"/></svg>造岛日记
@@ -4842,7 +5014,21 @@ const atelier=createAtelier(()=>{
  _r(-1)
  au.find(b=>b.place===2)?.focus({preventScroll:true})
 },()=>{if(ti){journalFromNav=true;ru(fs)}else Yf()})
-function ru(i){_r(i),i===1&&Kf(),i===2&&atelier.open(),i===3&&photoStudio.open(),i===fs&&Yf()}var ti;try{ti=new Pc({antialias:!0,alpha:!1,powerPreference:"high-performance"})}catch(i){sn("#notice").innerText="\u6B64\u6D4F\u89C8\u5668\u65E0\u6CD5\u663E\u793A 3D \u5730\u56FE\uFF0C\u4ECD\u53EF\u5728\u4E0B\u65B9\u67E5\u770B\u5B9E\u4E60\u7ECF\u5386\u548C\u9020\u5C9B\u65E5\u8BB0\u3002";let e=document.createElement("button");e.textContent="\u5B9E\u4E60\u7ECF\u5386",e.onclick=Kf;let t=document.createElement("button");t.textContent="\u9020\u5C9B\u65E5\u8BB0",t.onclick=Yf;const fallbackStudio=document.createElement("button");fallbackStudio.textContent="AI 作品集";fallbackStudio.onclick=atelier.open;sn("#notice").innerText="当前浏览器无法显示 3D 地图，请从下方选择内容。";const fallbackPhotos=document.createElement("button");fallbackPhotos.textContent="拾光写真社";fallbackPhotos.onclick=photoStudio.open;sn("nav").replaceChildren(fallbackStudio,e,t,fallbackPhotos);for(let n of["#person","#reset","#zoom","#hint"])sn(n).hidden=!0;throw i}var ps=ti.domElement;document.body.prepend(ps);var Tt=new Cc(Ut,ps),dn=(...i)=>new E(...i),St=Math.PI,Mo=2*St,{cos:Nt,sin:At}=Math;Tt.enablePan=!1;Tt.enableDamping=!0;Tt.dampingFactor=.092;Tt.minPolarAngle=.16;Tt.maxPolarAngle=1.27;Tt.minDistance=6;Tt.zoomSpeed=.85;var qf=matchMedia("(prefers-reduced-motion:reduce)").matches;ti.shadowMap.enabled=!0;ti.shadowMap.type=Ba;ti.shadowMap.autoUpdate=!1;ti.shadowMap.needsUpdate=!0;rn.background=new Ae("#ffedc7");rn.fog=new Nr("#fff1cb",.009);var _s=new Di("#ffebc8",2.26);_s.position.set(-12,21,9);_s.castShadow=!0;_s.shadow.mapSize.set(2048,2048);Object.assign(_s.shadow.camera,{left:-17,right:17,bottom:-17,top:17,near:.2,far:61});_s.shadow.normalBias=.025;_s.shadow.bias=-35e-5;rn.add(_s,new fo("#fffdf1","#f2d0b5",1.93));var Qf=new Di("#b8e1ff",.56);Qf.position.set(5,5,-12);rn.add(Qf);var Qh=293;function ut(){return Qh=Qh*16807%2147483647,Qh/2147483647}var yi=i=>i[Math.floor(ut()*i.length)],Ln="#fff0c5",jn="#fff9e1",Ni="#d05032",tu="#ba4330",hr="#873a2c",Bt="#164749",ds="#327481",jf="#82b3af",fr="#e6a039",pr="#895233";var ep="#518652";var jh=new Map,Vy=i=>(jh.has(i)||jh.set(i,new In({color:i,roughness:.88,flatShading:!0})),jh.get(i)),ei=(i,e=0,t=0,n=0,s=0)=>{let r=new Lt;return i.add(r),r.position.set(e,t,n),r.rotation.y=s,r};function Un(i,e,t,n,s,r){let o=new vt(e,typeof t=="object"?t:Vy(t));return i.add(o),o.position.set(n,s,r),o.castShadow=!0,o.receiveShadow=!0,o}var Wy=new Mi,Gy=new qr(1,0),Zy=new co(1,16,12);function Be(i,e,t,n,s,r,o,a){let c=Un(i,Wy,a,e,t,n);return c.scale.set(s,r,o),c}function fn(i,e,t,n,s,r,o,a,c=!1){let l=Un(i,c?Zy:Gy,a,e,t,n);return l.scale.set(s,r,o),l}function je(i,e,t,n,s,r,o,a,c=24){return Un(i,new Bi(s,r,o,c),a,e,t,n)}function eu(i,e,t,n,s,r){let o=je(i,e,t,n,s,s,.055,r,32);return o.rotation.x=St/2,o}function tp(i,e,t,n,s,r=8){let o=dn(...t).sub(dn(...e)),a=je(i,...dn(...e).lerp(dn(...t),.5).toArray(),n,n,o.length(),s,r);return a.quaternion.setFromUnitVectors(dn(0,1,0),o.normalize()),a}function Jf(i,e,t,n,s,r,o,a=Bt,c=Ln){let l=document.createElement("canvas");l.width=768,l.height=Math.ceil(768*r/s);let h=l.getContext("2d");h.fillStyle=a,h.fillRect(0,0,768,l.height),h.strokeStyle=c,h.lineWidth=4,h.strokeRect(9,9,750,l.height-18),h.fillStyle=c,h.font="bold "+Math.min(l.height*.61,642/o.length)+"px Georgia",h.textAlign="center",h.textBaseline="middle",h.fillText(o,384,l.height*.53,705);let u=new Zr(l);u.colorSpace=yt,u.anisotropy=4;let d=Un(i,new Ci(s,r),new Ot({map:u}),e,t,n);d.castShadow=!1,d.receiveShadow=!1,d.userData.skip=!0}function Hc(i){i.updateWorldMatrix(!0,!0);let e=i.matrixWorld.clone().invert(),t=[],n=[];i.traverse(r=>{if(r.isMesh&&!r.userData.skip){let o=r.geometry.index?r.geometry.toNonIndexed():r.geometry.clone();o.applyMatrix4(new De().multiplyMatrices(e,r.matrixWorld)),o.deleteAttribute("uv"),o.deleteAttribute("normal");let a=new Float32Array(o.attributes.position.count*3);for(let c=0;c<a.length;c+=3)r.material.color.toArray(a,c);o.setAttribute("color",new mt(a,3)),t.push(o),n.push(r)}});let s=If(t);s.computeVertexNormals(),n.forEach(r=>r.removeFromParent()),Un(i,s,new In({vertexColors:!0,roughness:.96,flatShading:!0}),0,0,0),t.forEach(r=>r.dispose())}var mr=ei(rn),Rt=ei(rn),ou=Un(rn,new Ci(330,330),new Ot({color:"#66babc"}),0,-.43,0);ou.rotation.x=-St/2;ou.castShadow=!1;ou.receiveShadow=!1;function kc(i){return 10.4+.56*At(3*i)+.55*Nt(5*i)+.19*At(9*i)+.09*Nt(15*i)}function gr(i,e,t,n,s,r=mr){let o=[],a=[];for(let u=0;u<=180;u++){let d=u*St/90,f=kc(d);for(let[g,_]of[[i,t],[e,n]])o.push((f+g)*Nt(d)*1.14,_,(f+g)*At(d));if(u<180){let g=2*u;a.push(g,g+1,g+2,g+1,g+3,g+2)}}let c=new _t;c.setAttribute("position",new Ze(o,3)),c.setIndex(a),c.computeVertexNormals();let l=new In({color:s,side:Yt}),h=Un(r,c,l,0,0,0);return h.castShadow=!1,h}var np=new Ys;for(let i=0;i<=180;i++){let e=i*St/90,t=kc(e);np[i?"lineTo":"moveTo"](t*Nt(e)*1.14,-t*At(e))}var ip=Un(mr,new ao(np),"#98ba60",0,0,0);ip.rotation.x=-St/2;ip.castShadow=!1;gr(0,.22,0,-.22,"#849f4c");gr(.22,.38,-.22,-.25,"#ecd290");gr(.38,1.07,-.25,-.425,"#f6d998");gr(1.07,1.21,-.424,-.424,"#e0f7d1");gr(1.21,1.73,-.426,-.426,"#70cbb7");gr(1.73,2.5,-.428,-.428,"#55bdb1");for(let i=0;i<630;i++){let e=ut()*Mo,t=13.6+ut()*24,n=Nt(e)*t*1.13,s=At(e)*t;Be(Rt,n,-.411,s,.09+ut()*.52,.007,.018+ut()*.042,yi(["#b2ded4","#c1ede0","#72bdbf","#4eaaae"]))}for(let i=0;i<3;i++){let e=Un(rn,new oo(15+3*i,15.033+3*i,180),new Ot({color:"#a7dcce",transparent:!0,opacity:.72,side:Yt}),0,-.409,0);e.rotation.x=-St/2}var sp="#e9c583";je(mr,0,.017,0,2.42,2.42,.035,sp,64);je(mr,0,.04,0,1.61,1.61,.02,"#f4d9a0",64);for(let i=0;i<32;i++)Be(mr,1.83*Nt(i*St/16),.043,1.83*At(i*St/16),.24,.015,.09,"#d8a568").rotation.y=St/2-i*St/16;var rp=[];function Oc(i,e){let t=new Ks(i.map(([o,a])=>dn(o,.02,a))),n=[],s=[];for(let o=0;o<=40;o++){let a=t.getPoint(o/40),c=t.getTangent(o/40),l=2*o;rp.push(a);for(let h of[-e,e])n.push(a.x+h*c.z,.022,a.z-h*c.x);o<40&&s.push(l,l+2,l+1,l+1,l+2,l+3),o>3&&o%4===0&&(Be(Rt,a.x+ut()*.55-.27,.038,a.z,.42+ut()*.31,.022,.21,"#f5d99c").rotation.y=Math.atan2(c.x,c.z))}let r=new _t;r.setAttribute("position",new Ze(n,3)),r.setIndex(s),r.computeVertexNormals(),Un(mr,r,sp,0,0,0).castShadow=!1}Oc([[0,0],[1.12,-1.68],[2.59,-2.97],[3.31,-5.17]],.69);Oc([[0,0],[-1.54,-1.85],[-3.65,-3.66],[-5.11,-3.86]],.49);for(let i of[-1,1])Oc([[0,0],[i*1.68,2.05],[i*2.41,4.96],[i*4.22,6.68],[i*5.6,5.12]],.62);Oc([[0,0],[.3,3.2],[-.52,6.9],[0,9.5]],.72);var ms=[["Sylvia","\u5173\u4E8E\u6211",0,0,0,3.1,""],["\u804C\u573A\u901A\u8BAF\u793E","\u5B9E\u4E60\u7ECF\u5386",3.31,-5.17,-.32,5.5,""],["\u5947\u60F3\u5236\u4F5C\u793E","AI \u4F5C\u54C1\u96C6",-6.1,4.44,.64,3.94,"Perkly\u3000/\u3000PLAY YOUR OWN\u3000/\u3000\u6BDB\u6BDB\u684C\u5BA0"],["\u62FE\u5149\u5199\u771F\u793E","\u6444\u5F71\u4F5C\u54C1",6.1,4.44,-.64,4.12,"iPhone\u3000/\u3000DJI Pocket 4P\u3000/\u3000instax\u3000/\u3000Canon"]],Ky=[],Uc=[],Dc=[],au=[];function op(i,e,t,n,s,r,o=jn,a=ds){Be(i,e,t,n,s+.12,r+.12,.09,o),Be(i,e,t,n+.05,s,r,.06,a),Be(i,e,t-r*.18,n+.085,s,r*.5,.015,jf),Be(i,e,t,n+.106,.04,r,.036,o),Be(i,e,t+r*.08,n+.11,s,.045,.032,o),Be(i,e,t-r*.5-.07,n+.04,s+.23,.1,.23,o)}function zf(i,e,t=pr){Be(i,0,.88,e,1.13,1.72,.12,jn),Be(i,0,.83,e+.07,.96,1.6,.09,t);for(let n of[-.215,.215])Be(i,n,1.09,e+.129,.335,.83,.036,ds),Be(i,n,.355,e+.128,.34,.38,.05,hr),Be(i,n,.97,e+.152,.34,.032,.027,Ln);fn(i,.12,.63,e+.21,.064,.064,.06,fr);for(let n=0;n<2;n++)Be(i,0,.052+n*.09,e+.345-n*.096,1.8-n*.21,.102,.78-n*.23,"#ebd4ae")}function Yy(i,e,t,n,s){for(let r=1;r<4;r++){let o=ei(i,0,0,0,r*St/2),a=(r===2?t:e)/2;for(let c=0;c<n;c++)for(let l of[-1,0,1])op(o,l*(r===2?1.36:.88),.95+c*1.22,a,.46,.65,s)}}function Xf(i,e,t){je(i,e,.245,t,.34,.22,.47,qy,10),je(i,e,.46,t,.36,.36,.08,Ni);for(let n=0;n<9;n++){let s=n*2.39;fn(i,e+.23*Nt(s),.59+ut()*.13,t+.23*At(s),.2,.17,.2,yi([gs,ep,"#9eb339"])),fn(i,e+.22*Nt(s),.76+ut()*.1,t+.22*At(s),.07,.065,.07,yi([jn,fr,"#f3936b"]))}}var gs="#39876b",qy="#c27343";for(let i of[2,1,3]){let[e,t,n,s,r,o]=ms[i],a=ei(rn,n,0,s,r);if(Ky.push(a),Be(a,0,.08,0,4.98,.17,3.64,"#dfcf9e"),i===1){Be(a,0,2,0,4.28,3.91,3.1,"#f6c16e");for(let h=0;h<3;h++){let u=.93+h*1.2;for(let d=0;d<4;d++){let f=ei(a,0,0,0,d*St/2),g=d%2===0?4.28:3.1,_=d%2===0?1.56:2.15;Be(f,0,u,_,g-.22,.76,.12,Bt);for(let m=0;m<(d%2===0?9:6);m++){let p=(m-(d%2===0?4:2.5))*.44;Be(f,p,u,_+.071,.36,.63,.04,yi([ds,jf,ds,"#ffb651"]))}}Be(a,0,u+.57,0,4.67,.185,3.5,jn)}Be(a,-.05,2.18,1.765,1.29,4.25,.48,Ni);for(let h of[-.4,-.2,0,.2,.4])Be(a,h,3.24,2.03,.13,1.78,.08,hr);zf(a,2.04,Bt),Jf(a,0,2.08,2.085,1.65,.44,e,hr),Be(a,0,1.81,2.25,1.74,.11,.72,Ln),Be(a,.58,4.28,-.3,1.67,.61,1.53,Ln),Be(a,.58,4.62,-.3,1.84,.1,1.72,Bt),je(a,.77,5.13,-.34,.03,.042,1.05,Bt);for(let h of[5,5.23,5.46])Be(a,.77,h,-.34,.76,.04,.04,Bt);for(let h of[-1.61,1.61])Xf(a,h,1.99)}else{let h=i===2,u=h?"#f4aa63":"#f9d499",d=h?tu:gs;if(Be(a,0,1.27,0,4.4,2.47,3.05,u),Yy(a,4.4,3.05,1,jn),h){for(let f of[-1,1]){let g=Be(a,0,3.024,f*.88,4.84,.156,2.25,tu);g.rotation.x=f*.638;for(let _=-11;_<=11;_++)tp(a,[_*.205,3.73,0],[_*.205,2.43,f*1.804],.055,Ni);Be(a,f*2.13,2.5,0,.17,2.11,2.11,u).rotation.x=St/4}Be(a,1.29,3.71,-.55,.48,1.26,.54,hr),Be(a,1.29,4.38,-.55,.64,.16,.68,Ni)}else{Be(a,0,2.64,0,4.66,.32,3.26,gs),Be(a,0,2.86,0,4.85,.15,3.47,Ln);let f=ei(a,0,3.36,1.21);Be(f,0,0,0,1.39,.8,.35,Bt),Be(f,.26,.43,0,.45,.2,.24,Bt),eu(f,0,0,.2,.35,Ln),eu(f,0,0,.24,.27,ds),eu(f,-.065,.08,.28,.07,jn)}zf(a,1.56,d);for(let f of[-1.37,1.37]){op(a,f,1.08,1.54,1.025,1.02,jn,ds);for(let g=0;g<3;g++)Be(a,f-.3+.29*g,1.07,1.687,.21,.31,.035,[fr,Ln,"#d68451"][g]).rotation.z=.12*g;Xf(a,f,1.97)}for(let f=0;f<16;f++){let g=(f-7.5)*.293,_=f%2?jn:d;Be(a,g,2.035,1.895,.294,.09,.92,_).rotation.x=.38,fn(a,g,1.86,2.31,.16,.131,.077,_)}Be(a,0,2.46,1.955,2.21,.465,.135,h?hr:Bt),Jf(a,0,2.46,2.026,2.2,.454,e,h?hr:Bt)}Hc(a),a.traverse(h=>{h.isMesh&&(h.userData.place=i,Uc.push(h))});let c=document.createElement("button"),l=document.createElement("button");if(c.innerHTML="<span>0"+(Dc.length+1)+"</span>"+e,l.textContent=t,l.title=e,c.onclick=l.onclick=()=>ru(i),i===1)for(let h of[c,l])h.setAttribute("aria-haspopup","dialog"),h.setAttribute("aria-controls","press");if(i===2)for(const btn of [c,l]){btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-controls","atelier")}if(i===3)for(const btn of [c,l]){btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-controls","photos")}sn("#pins").append(c),sn("nav").append(l),Dc.push(c),au.push(l),c.place=l.place=i}for(let i=0;i<69;i++){let e=i*Mo/69,t=kc(e)-.66-ut()*.63,n=Nt(e)*t*1.14,s=At(e)*t;if(s>5&&Math.abs(n)<7.95||ut()<.17||s<-8&&Math.abs(n)<3)continue;let r=1.08+ut()*(s>5?1.1:2.22);if(je(Rt,n,r*.26,s,.092,.16,r*.52,pr,7),i%4===1)for(let o=0;o<3;o++)je(Rt,n,r*(.45+.21*o),s,.03,r*(.235-o*.038),r*.58,[Bt,gs,ep][o],10);else{let o=yi(["#71a053","#5f934f","#b9bd42","#69a468","#eb9c36"]);fn(Rt,n,r*.72,s,.64,.76,.63,o),fn(Rt,n+.39,r*.71,s-.18,.426,.56,.49,o),fn(Rt,n-.25,r*.92,s,.47,.54,.49,o)}}for(let i=0;i<490;i++){let e=ut()*Mo,t=2.65+ut()*7.85,n=t*1.14*Nt(e),s=t*At(e);if((n+5.2)**2+(s+4.17)**2<4.5||t>kc(e)-.25||rp.some(o=>(o.x-n)**2+(o.z-s)**2<.95)||ms.some(o=>(o[2]-n)**2+(o[3]-s)**2<6.3))continue;let r=yi(["#f3b234","#fff9e1","#f5cc57","#ff7540"]);if(i%5===0)fn(Rt,n,.19,s,.41,.4,.385,yi(["#7ba447","#46794e","#7baa58"]));else for(let o=0;o<3;o++){let a=n+ut()*.3,c=s+ut()*.22;je(Rt,a,.1,c,.01,.038,.22,"#6c933f",4),i%3&&fn(Rt,a,.24,c,.075,.084,.08,r)}}for(let i of[-1,1]){for(let e=0;e<=5;e++){let t=i*(1.51+.79*e),n=8.55-.1*e;if(je(Rt,t,.4,n,.083,.093,.82,pr,8),e<5)for(let s of[.27,.68])tp(Rt,[t,s,n],[t+.79*i,s,n-.1],.055,"#b87841")}for(let e of[-1,2.3,6.9]){let t=i*(e>4?1.65:3.15);je(Rt,t,.78,e,.044,.08,1.56,Bt,8),je(Rt,t,1.56,e,.17,.106,.37,fr,6),je(Rt,t,1.83,e,.03,.27,.18,Bt,6)}}for(let i=0;i<19;i++)Be(Rt,0,.04,9.3+i*.259,2.1,.2,.24,yi(["#bc8150","#d79959","#aa734e"]));for(let i=0;i<5;i++)for(let e of[-1,1])je(Rt,e*1.1,-.14,9.41+i*1.12,.12,.135,1.24,pr,10),je(Rt,e*1.1,.46,9.41+i*1.12,.13,.13,.14,Ln);var On=ei(rn,-3.86,-.42,-15);ms[fs]=["\u9020\u5C9B\u65E5\u8BB0","\u9020\u5C9B\u65E5\u8BB0",On.position.x,On.position.z,.54,5.43,"\u8FD9\u5EA7\u5C0F\u5C9B\u662F\u600E\u4E48\u8BDE\u751F\u7684\uFF1F"];Qn.onclick=()=>ru(fs);
+function ru(i){_r(i),i===1&&Kf(),i===2&&atelier.open(),i===3&&photoStudio.open(),i===fs&&Yf()}var ti;try{ti=new Pc({antialias:!0,alpha:!1,powerPreference:"high-performance"})}catch(i){sn("#notice").innerText="\u6B64\u6D4F\u89C8\u5668\u65E0\u6CD5\u663E\u793A 3D \u5730\u56FE\uFF0C\u4ECD\u53EF\u5728\u4E0B\u65B9\u67E5\u770B\u5B9E\u4E60\u7ECF\u5386\u548C\u9020\u5C9B\u65E5\u8BB0\u3002";let e=document.createElement("button");e.textContent="\u5B9E\u4E60\u7ECF\u5386",e.onclick=Kf;let t=document.createElement("button");t.textContent="\u9020\u5C9B\u65E5\u8BB0",t.onclick=Yf;const fallbackStudio=document.createElement("button");fallbackStudio.textContent="AI 作品集";fallbackStudio.onclick=atelier.open;sn("#notice").innerText="当前浏览器无法显示 3D 地图，请从下方选择内容。";const fallbackPhotos=document.createElement("button");fallbackPhotos.textContent="拾光写真社";fallbackPhotos.onclick=photoStudio.open;sn("nav").replaceChildren(fallbackStudio,e,t,fallbackPhotos);for(let n of["#person","#reset","#zoom","#hint"])sn(n).hidden=!0;throw i}var ps=ti.domElement;document.body.prepend(ps);var Tt=new Cc(Ut,ps),dn=(...i)=>new E(...i),St=Math.PI,Mo=2*St,{cos:Nt,sin:At}=Math;Tt.enablePan=!1;Tt.enableDamping=!0;Tt.dampingFactor=.092;Tt.minPolarAngle=.16;Tt.maxPolarAngle=1.27;Tt.minDistance=6;Tt.zoomSpeed=.85;var qf=matchMedia("(prefers-reduced-motion:reduce)").matches;ti.shadowMap.enabled=!0;ti.shadowMap.type=Ba;ti.shadowMap.autoUpdate=!1;ti.shadowMap.needsUpdate=!0;rn.background=new Ae("#ffedc7");rn.fog=new Nr("#fff1cb",.009);var _s=new Di("#ffebc8",2.26);_s.position.set(-12,21,9);_s.castShadow=!0;_s.shadow.mapSize.set(2048,2048);Object.assign(_s.shadow.camera,{left:-17,right:17,bottom:-17,top:17,near:.2,far:61});_s.shadow.normalBias=.025;_s.shadow.bias=-35e-5;rn.add(_s,new fo("#fffdf1","#f2d0b5",1.93));var Qf=new Di("#b8e1ff",.56);Qf.position.set(5,5,-12);rn.add(Qf);var Qh=293;function ut(){return Qh=Qh*16807%2147483647,Qh/2147483647}var yi=i=>i[Math.floor(ut()*i.length)],Ln="#fff0c5",jn="#fff9e1",Ni="#d05032",tu="#ba4330",hr="#873a2c",Bt="#164749",ds="#327481",jf="#82b3af",fr="#e6a039",pr="#895233";var ep="#518652";var jh=new Map,Vy=i=>(jh.has(i)||jh.set(i,new In({color:i,roughness:.88,flatShading:!0})),jh.get(i)),ei=(i,e=0,t=0,n=0,s=0)=>{let r=new Lt;return i.add(r),r.position.set(e,t,n),r.rotation.y=s,r};function Un(i,e,t,n,s,r){let o=new vt(e,typeof t=="object"?t:Vy(t));return i.add(o),o.position.set(n,s,r),o.castShadow=!0,o.receiveShadow=!0,o}var Wy=new Mi,Gy=new qr(1,0),Zy=new co(1,16,12);function Be(i,e,t,n,s,r,o,a){let c=Un(i,Wy,a,e,t,n);return c.scale.set(s,r,o),c}function fn(i,e,t,n,s,r,o,a,c=!1){let l=Un(i,c?Zy:Gy,a,e,t,n);return l.scale.set(s,r,o),l}function je(i,e,t,n,s,r,o,a,c=24){return Un(i,new Bi(s,r,o,c),a,e,t,n)}function eu(i,e,t,n,s,r){let o=je(i,e,t,n,s,s,.055,r,32);return o.rotation.x=St/2,o}function tp(i,e,t,n,s,r=8){let o=dn(...t).sub(dn(...e)),a=je(i,...dn(...e).lerp(dn(...t),.5).toArray(),n,n,o.length(),s,r);return a.quaternion.setFromUnitVectors(dn(0,1,0),o.normalize()),a}function Jf(i,e,t,n,s,r,o,a=Bt,c=Ln){let l=document.createElement("canvas");l.width=768,l.height=Math.ceil(768*r/s);let h=l.getContext("2d");let u=new Zr(l);
+function paintSign(translate) {
+  const text=translate(o,'sign');
+  h.fillStyle=a;h.fillRect(0,0,768,l.height);
+  h.strokeStyle=c;h.lineWidth=4;h.strokeRect(9,9,750,l.height-18);
+  h.fillStyle=c;h.textAlign="center";h.textBaseline="middle";
+  h.font="bold 100px Georgia";
+  const size=Math.min(l.height*.61,67400/Math.max(1,h.measureText(text).width));
+  h.font="bold "+size+"px Georgia";
+  h.fillText(text,384,l.height*.53,705);
+  u.needsUpdate=true;
+}
+paintSign(label=>label);
+window.addEventListener('town-language',event=>paintSign(event.detail));
+u.colorSpace=yt,u.anisotropy=4;let d=Un(i,new Ci(s,r),new Ot({map:u}),e,t,n);d.castShadow=!1,d.receiveShadow=!1,d.userData.skip=!0}function Hc(i){i.updateWorldMatrix(!0,!0);let e=i.matrixWorld.clone().invert(),t=[],n=[];i.traverse(r=>{if(r.isMesh&&!r.userData.skip){let o=r.geometry.index?r.geometry.toNonIndexed():r.geometry.clone();o.applyMatrix4(new De().multiplyMatrices(e,r.matrixWorld)),o.deleteAttribute("uv"),o.deleteAttribute("normal");let a=new Float32Array(o.attributes.position.count*3);for(let c=0;c<a.length;c+=3)r.material.color.toArray(a,c);o.setAttribute("color",new mt(a,3)),t.push(o),n.push(r)}});let s=If(t);s.computeVertexNormals(),n.forEach(r=>r.removeFromParent()),Un(i,s,new In({vertexColors:!0,roughness:.96,flatShading:!0}),0,0,0),t.forEach(r=>r.dispose())}var mr=ei(rn),Rt=ei(rn),ou=Un(rn,new Ci(330,330),new Ot({color:"#66babc"}),0,-.43,0);ou.rotation.x=-St/2;ou.castShadow=!1;ou.receiveShadow=!1;function kc(i){return 10.4+.56*At(3*i)+.55*Nt(5*i)+.19*At(9*i)+.09*Nt(15*i)}function gr(i,e,t,n,s,r=mr){let o=[],a=[];for(let u=0;u<=180;u++){let d=u*St/90,f=kc(d);for(let[g,_]of[[i,t],[e,n]])o.push((f+g)*Nt(d)*1.14,_,(f+g)*At(d));if(u<180){let g=2*u;a.push(g,g+1,g+2,g+1,g+3,g+2)}}let c=new _t;c.setAttribute("position",new Ze(o,3)),c.setIndex(a),c.computeVertexNormals();let l=new In({color:s,side:Yt}),h=Un(r,c,l,0,0,0);return h.castShadow=!1,h}var np=new Ys;for(let i=0;i<=180;i++){let e=i*St/90,t=kc(e);np[i?"lineTo":"moveTo"](t*Nt(e)*1.14,-t*At(e))}var ip=Un(mr,new ao(np),"#98ba60",0,0,0);ip.rotation.x=-St/2;ip.castShadow=!1;gr(0,.22,0,-.22,"#849f4c");gr(.22,.38,-.22,-.25,"#ecd290");gr(.38,1.07,-.25,-.425,"#f6d998");gr(1.07,1.21,-.424,-.424,"#e0f7d1");gr(1.21,1.73,-.426,-.426,"#70cbb7");gr(1.73,2.5,-.428,-.428,"#55bdb1");for(let i=0;i<630;i++){let e=ut()*Mo,t=13.6+ut()*24,n=Nt(e)*t*1.13,s=At(e)*t;Be(Rt,n,-.411,s,.09+ut()*.52,.007,.018+ut()*.042,yi(["#b2ded4","#c1ede0","#72bdbf","#4eaaae"]))}for(let i=0;i<3;i++){let e=Un(rn,new oo(15+3*i,15.033+3*i,180),new Ot({color:"#a7dcce",transparent:!0,opacity:.72,side:Yt}),0,-.409,0);e.rotation.x=-St/2}var sp="#e9c583";je(mr,0,.017,0,2.42,2.42,.035,sp,64);je(mr,0,.04,0,1.61,1.61,.02,"#f4d9a0",64);for(let i=0;i<32;i++)Be(mr,1.83*Nt(i*St/16),.043,1.83*At(i*St/16),.24,.015,.09,"#d8a568").rotation.y=St/2-i*St/16;var rp=[];function Oc(i,e){let t=new Ks(i.map(([o,a])=>dn(o,.02,a))),n=[],s=[];for(let o=0;o<=40;o++){let a=t.getPoint(o/40),c=t.getTangent(o/40),l=2*o;rp.push(a);for(let h of[-e,e])n.push(a.x+h*c.z,.022,a.z-h*c.x);o<40&&s.push(l,l+2,l+1,l+1,l+2,l+3),o>3&&o%4===0&&(Be(Rt,a.x+ut()*.55-.27,.038,a.z,.42+ut()*.31,.022,.21,"#f5d99c").rotation.y=Math.atan2(c.x,c.z))}let r=new _t;r.setAttribute("position",new Ze(n,3)),r.setIndex(s),r.computeVertexNormals(),Un(mr,r,sp,0,0,0).castShadow=!1}Oc([[0,0],[1.12,-1.68],[2.59,-2.97],[3.31,-5.17]],.69);Oc([[0,0],[-1.54,-1.85],[-3.65,-3.66],[-5.11,-3.86]],.49);for(let i of[-1,1])Oc([[0,0],[i*1.68,2.05],[i*2.41,4.96],[i*4.22,6.68],[i*5.6,5.12]],.62);Oc([[0,0],[.3,3.2],[-.52,6.9],[0,9.5]],.72);var ms=[["Sylvia","\u5173\u4E8E\u6211",0,0,0,3.1,""],["\u804C\u573A\u901A\u8BAF\u793E","\u5B9E\u4E60\u7ECF\u5386",3.31,-5.17,-.32,5.5,""],["\u5947\u60F3\u5236\u4F5C\u793E","AI \u4F5C\u54C1\u96C6",-6.1,4.44,.64,3.94,"Perkly\u3000/\u3000PLAY YOUR OWN\u3000/\u3000\u6BDB\u6BDB\u684C\u5BA0"],["\u62FE\u5149\u5199\u771F\u793E","\u6444\u5F71\u4F5C\u54C1",6.1,4.44,-.64,4.12,"iPhone\u3000/\u3000DJI Pocket 4P\u3000/\u3000instax\u3000/\u3000Canon"]],Ky=[],Uc=[],Dc=[],au=[];function op(i,e,t,n,s,r,o=jn,a=ds){Be(i,e,t,n,s+.12,r+.12,.09,o),Be(i,e,t,n+.05,s,r,.06,a),Be(i,e,t-r*.18,n+.085,s,r*.5,.015,jf),Be(i,e,t,n+.106,.04,r,.036,o),Be(i,e,t+r*.08,n+.11,s,.045,.032,o),Be(i,e,t-r*.5-.07,n+.04,s+.23,.1,.23,o)}function zf(i,e,t=pr){Be(i,0,.88,e,1.13,1.72,.12,jn),Be(i,0,.83,e+.07,.96,1.6,.09,t);for(let n of[-.215,.215])Be(i,n,1.09,e+.129,.335,.83,.036,ds),Be(i,n,.355,e+.128,.34,.38,.05,hr),Be(i,n,.97,e+.152,.34,.032,.027,Ln);fn(i,.12,.63,e+.21,.064,.064,.06,fr);for(let n=0;n<2;n++)Be(i,0,.052+n*.09,e+.345-n*.096,1.8-n*.21,.102,.78-n*.23,"#ebd4ae")}function Yy(i,e,t,n,s){for(let r=1;r<4;r++){let o=ei(i,0,0,0,r*St/2),a=(r===2?t:e)/2;for(let c=0;c<n;c++)for(let l of[-1,0,1])op(o,l*(r===2?1.36:.88),.95+c*1.22,a,.46,.65,s)}}function Xf(i,e,t){je(i,e,.245,t,.34,.22,.47,qy,10),je(i,e,.46,t,.36,.36,.08,Ni);for(let n=0;n<9;n++){let s=n*2.39;fn(i,e+.23*Nt(s),.59+ut()*.13,t+.23*At(s),.2,.17,.2,yi([gs,ep,"#9eb339"])),fn(i,e+.22*Nt(s),.76+ut()*.1,t+.22*At(s),.07,.065,.07,yi([jn,fr,"#f3936b"]))}}var gs="#39876b",qy="#c27343";for(let i of[2,1,3]){let[e,t,n,s,r,o]=ms[i],a=ei(rn,n,0,s,r);if(Ky.push(a),Be(a,0,.08,0,4.98,.17,3.64,"#dfcf9e"),i===1){Be(a,0,2,0,4.28,3.91,3.1,"#f6c16e");for(let h=0;h<3;h++){let u=.93+h*1.2;for(let d=0;d<4;d++){let f=ei(a,0,0,0,d*St/2),g=d%2===0?4.28:3.1,_=d%2===0?1.56:2.15;Be(f,0,u,_,g-.22,.76,.12,Bt);for(let m=0;m<(d%2===0?9:6);m++){let p=(m-(d%2===0?4:2.5))*.44;Be(f,p,u,_+.071,.36,.63,.04,yi([ds,jf,ds,"#ffb651"]))}}Be(a,0,u+.57,0,4.67,.185,3.5,jn)}Be(a,-.05,2.18,1.765,1.29,4.25,.48,Ni);for(let h of[-.4,-.2,0,.2,.4])Be(a,h,3.24,2.03,.13,1.78,.08,hr);zf(a,2.04,Bt),Jf(a,0,2.08,2.085,1.65,.44,e,hr),Be(a,0,1.81,2.25,1.74,.11,.72,Ln),Be(a,.58,4.28,-.3,1.67,.61,1.53,Ln),Be(a,.58,4.62,-.3,1.84,.1,1.72,Bt),je(a,.77,5.13,-.34,.03,.042,1.05,Bt);for(let h of[5,5.23,5.46])Be(a,.77,h,-.34,.76,.04,.04,Bt);for(let h of[-1.61,1.61])Xf(a,h,1.99)}else{let h=i===2,u=h?"#f4aa63":"#f9d499",d=h?tu:gs;if(Be(a,0,1.27,0,4.4,2.47,3.05,u),Yy(a,4.4,3.05,1,jn),h){for(let f of[-1,1]){let g=Be(a,0,3.024,f*.88,4.84,.156,2.25,tu);g.rotation.x=f*.638;for(let _=-11;_<=11;_++)tp(a,[_*.205,3.73,0],[_*.205,2.43,f*1.804],.055,Ni);Be(a,f*2.13,2.5,0,.17,2.11,2.11,u).rotation.x=St/4}Be(a,1.29,3.71,-.55,.48,1.26,.54,hr),Be(a,1.29,4.38,-.55,.64,.16,.68,Ni)}else{Be(a,0,2.64,0,4.66,.32,3.26,gs),Be(a,0,2.86,0,4.85,.15,3.47,Ln);let f=ei(a,0,3.36,1.21);Be(f,0,0,0,1.39,.8,.35,Bt),Be(f,.26,.43,0,.45,.2,.24,Bt),eu(f,0,0,.2,.35,Ln),eu(f,0,0,.24,.27,ds),eu(f,-.065,.08,.28,.07,jn)}zf(a,1.56,d);for(let f of[-1.37,1.37]){op(a,f,1.08,1.54,1.025,1.02,jn,ds);for(let g=0;g<3;g++)Be(a,f-.3+.29*g,1.07,1.687,.21,.31,.035,[fr,Ln,"#d68451"][g]).rotation.z=.12*g;Xf(a,f,1.97)}for(let f=0;f<16;f++){let g=(f-7.5)*.293,_=f%2?jn:d;Be(a,g,2.035,1.895,.294,.09,.92,_).rotation.x=.38,fn(a,g,1.86,2.31,.16,.131,.077,_)}Be(a,0,2.46,1.955,2.21,.465,.135,h?hr:Bt),Jf(a,0,2.46,2.026,2.2,.454,e,h?hr:Bt)}Hc(a),a.traverse(h=>{h.isMesh&&(h.userData.place=i,Uc.push(h))});let c=document.createElement("button"),l=document.createElement("button");if(c.innerHTML="<span>0"+(Dc.length+1)+"</span>"+e,l.textContent=t,l.title=e,c.onclick=l.onclick=()=>ru(i),i===1)for(let h of[c,l])h.setAttribute("aria-haspopup","dialog"),h.setAttribute("aria-controls","press");if(i===2)for(const btn of [c,l]){btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-controls","atelier")}if(i===3)for(const btn of [c,l]){btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-controls","photos")}sn("#pins").append(c),sn("nav").append(l),Dc.push(c),au.push(l),c.place=l.place=i}for(let i=0;i<69;i++){let e=i*Mo/69,t=kc(e)-.66-ut()*.63,n=Nt(e)*t*1.14,s=At(e)*t;if(s>5&&Math.abs(n)<7.95||ut()<.17||s<-8&&Math.abs(n)<3)continue;let r=1.08+ut()*(s>5?1.1:2.22);if(je(Rt,n,r*.26,s,.092,.16,r*.52,pr,7),i%4===1)for(let o=0;o<3;o++)je(Rt,n,r*(.45+.21*o),s,.03,r*(.235-o*.038),r*.58,[Bt,gs,ep][o],10);else{let o=yi(["#71a053","#5f934f","#b9bd42","#69a468","#eb9c36"]);fn(Rt,n,r*.72,s,.64,.76,.63,o),fn(Rt,n+.39,r*.71,s-.18,.426,.56,.49,o),fn(Rt,n-.25,r*.92,s,.47,.54,.49,o)}}for(let i=0;i<490;i++){let e=ut()*Mo,t=2.65+ut()*7.85,n=t*1.14*Nt(e),s=t*At(e);if((n+5.2)**2+(s+4.17)**2<4.5||t>kc(e)-.25||rp.some(o=>(o.x-n)**2+(o.z-s)**2<.95)||ms.some(o=>(o[2]-n)**2+(o[3]-s)**2<6.3))continue;let r=yi(["#f3b234","#fff9e1","#f5cc57","#ff7540"]);if(i%5===0)fn(Rt,n,.19,s,.41,.4,.385,yi(["#7ba447","#46794e","#7baa58"]));else for(let o=0;o<3;o++){let a=n+ut()*.3,c=s+ut()*.22;je(Rt,a,.1,c,.01,.038,.22,"#6c933f",4),i%3&&fn(Rt,a,.24,c,.075,.084,.08,r)}}for(let i of[-1,1]){for(let e=0;e<=5;e++){let t=i*(1.51+.79*e),n=8.55-.1*e;if(je(Rt,t,.4,n,.083,.093,.82,pr,8),e<5)for(let s of[.27,.68])tp(Rt,[t,s,n],[t+.79*i,s,n-.1],.055,"#b87841")}for(let e of[-1,2.3,6.9]){let t=i*(e>4?1.65:3.15);je(Rt,t,.78,e,.044,.08,1.56,Bt,8),je(Rt,t,1.56,e,.17,.106,.37,fr,6),je(Rt,t,1.83,e,.03,.27,.18,Bt,6)}}for(let i=0;i<19;i++)Be(Rt,0,.04,9.3+i*.259,2.1,.2,.24,yi(["#bc8150","#d79959","#aa734e"]));for(let i=0;i<5;i++)for(let e of[-1,1])je(Rt,e*1.1,-.14,9.41+i*1.12,.12,.135,1.24,pr,10),je(Rt,e*1.1,.46,9.41+i*1.12,.13,.13,.14,Ln);var On=ei(rn,-3.86,-.42,-15);ms[fs]=["\u9020\u5C9B\u65E5\u8BB0","\u9020\u5C9B\u65E5\u8BB0",On.position.x,On.position.z,.54,5.43,"\u8FD9\u5EA7\u5C0F\u5C9B\u662F\u600E\u4E48\u8BDE\u751F\u7684\uFF1F"];Qn.onclick=()=>ru(fs);
 const journalNav=document.createElement("button");
 let journalFromNav=false;
 journalNav.type="button";
@@ -4856,7 +5042,13 @@ for(let i=0;i<23;i++){let e=ut()*Mo,t=ut()*1.6;fn(On,t*Nt(e),.05,t*At(e),.71,.46
  su=!journalFromNav;
  if(journalFromNav)journalNav.focus({preventScroll:true});
  journalFromNav=false;
-};var su=!1;window.onresize=cp;cp();var Ui=dn(),jy=[sn("header div"),sn("#reset"),sn("#zoom")];function ev(i){let[,,e,t,,n]=ms[fs];Ui.set(e,n,t).project(Ut);let s=(1+Ui.x)*innerWidth/2,r=(1-Ui.y)*innerHeight/2;if(dr!==-1||Ui.z>1||s<0||s>innerWidth||r<0||r>innerHeight-85){Qn.hidden=!0;return}Qn.hidden&&(Qn.hidden=!1);let o=Qn.offsetWidth,a=Qn.offsetHeight,c=Math.max(6,Math.min(innerWidth-6-o,s-o/2)),l=Math.max(8,r-a-6);for(let u of jy){let d=u.getBoundingClientRect();l<d.bottom+6&&l+a+6>d.top&&c<d.right+6&&c+o+6>d.left&&(c=d.left<innerWidth/2?d.right+6:d.left-o-6)}if(i.some(u=>{let d=u.person?60:u.w;return c<u.x+d+5&&c+o+5>u.x&&l<u.y+u.h+8&&l+a+8>u.y})||s-c<9||s-c>o-9){Qn.hidden=!0;return}Qn.style.setProperty("--tip",s-c-7+"px"),Qn.style.transform="translate("+c+"px,"+l+"px)",su&&(su=!1,Qn.focus({preventScroll:!0}))}function hp(i){if(requestAnimationFrame(hp),(Hn.open||kn.open||atelier.dialog.open||photoStudio.dialog.open)&&!Dn&&!Lc)return;if(Lc=!1,Dn){let s=xi.clamp((i-Dn.t)/920,0,1);s=s*s*(3-2*s),Tt.target.lerpVectors(Dn.from,Dn.to,s);let{a:r,b:o}=Dn,a=xi.lerp;Ut.position.setFromSphericalCoords(a(r.radius,o.radius,s),a(r.phi,o.phi,s),a(r.theta,o.theta,s)).add(Tt.target),s>=1&&(Dn=null)}Tt.update(),Ut.updateMatrixWorld();let e=qf?0:i*.001;Nc.tick(Ut,dr);let t=.83+e*.067;Tn.position.set(Nt(t)*17.2,-.29+.027*At(e*2.3),At(t)*17.2),Tn.rotation.y=-t-St/2,Tn.rotation.z=At(e*2)*.024;let n=[];if(dr===-1){let s=dn(0,3.18,.15).project(Ut),r=dn(0,.04,.15).project(Ut);n.push({person:!0,x:(1+s.x)*innerWidth/2-30,y:(1-s.y)*innerHeight/2,h:Math.max(59,(s.y-r.y)*innerHeight/2+39)})}Dc.forEach((s,r)=>{let[,,o,a,,c]=ms[s.place];Ui.set(o,c+.38,a).project(Ut);let l=(1+Ui.x)*innerWidth/2,h=(1-Ui.y)*innerHeight/2;if(s.hidden=dr>=0||Ui.z>1||l<16||l>innerWidth-16||h<80||h>innerHeight-100,s.hidden)return;let u=s.offsetWidth,d=s.offsetHeight,f=innerWidth<510&&s.place>1&&Math.abs(l-innerWidth/2)>55?Math.sign(l-innerWidth/2)*17:0,g=Math.max(6,Math.min(innerWidth-6-u,l-u/2+f)),_=h-d-5;for(let m of n)Math.abs(g+u/2-m.x-(m.person?30:u/2))<(m.person?u/2+28:u+6)&&_+d+7>m.y&&_<m.y+(m.h||d)+7&&(_=m.y-d-12);if(_<54||_>innerHeight-115){s.hidden=!0;return}n.push({x:g,y:_,w:u,h:d}),s.style.transform="translate("+g+"px,"+_+"px)"}),ev(n),ti.render(rn,Ut)}sn("#notice").hidden=!0;requestAnimationFrame(hp);})();
+};var su=!1;window.onresize=cp;cp();var Ui=dn(),jy=[sn("header div"),sn("#reset"),sn("#zoom"),sn("#language-switcher")];function ev(i){let[,,e,t,,n]=ms[fs];Ui.set(e,n,t).project(Ut);let s=(1+Ui.x)*innerWidth/2,r=(1-Ui.y)*innerHeight/2;if(dr!==-1||Ui.z>1||s<0||s>innerWidth||r<0||r>innerHeight-85){Qn.hidden=!0;return}Qn.hidden&&(Qn.hidden=!1);let o=Qn.offsetWidth,a=Qn.offsetHeight,c=Math.max(6,Math.min(innerWidth-6-o,s-o/2)),l=Math.max(8,r-a-6);for(let u of jy){let d=u.getBoundingClientRect();l<d.bottom+6&&l+a+6>d.top&&c<d.right+6&&c+o+6>d.left&&(c=d.left<innerWidth/2?d.right+6:d.left-o-6)}if(i.some(u=>{let d=u.person?60:u.w;return c<u.x+d+5&&c+o+5>u.x&&l<u.y+u.h+8&&l+a+8>u.y})||s-c<9||s-c>o-9){Qn.hidden=!0;return}Qn.style.setProperty("--tip",s-c-7+"px"),Qn.style.transform="translate("+c+"px,"+l+"px)",su&&(su=!1,Qn.focus({preventScroll:!0}))}function hp(i){if(requestAnimationFrame(hp),window.__sylviaArrivalStep&&window.__sylviaArrivalStep(i,Ut,Tt,Gf),(Hn.open||kn.open||atelier.dialog.open||photoStudio.dialog.open)&&!Dn&&!Lc)return;if(Lc=!1,Dn){let s=xi.clamp((i-Dn.t)/920,0,1);s=s*s*(3-2*s),Tt.target.lerpVectors(Dn.from,Dn.to,s);let{a:r,b:o}=Dn,a=xi.lerp;Ut.position.setFromSphericalCoords(a(r.radius,o.radius,s),a(r.phi,o.phi,s),a(r.theta,o.theta,s)).add(Tt.target),s>=1&&(Dn=null)}Tt.update(),Ut.updateMatrixWorld();let e=qf?0:i*.001;Nc.tick(Ut,dr);let t=.83+e*.067;Tn.position.set(Nt(t)*17.2,-.29+.027*At(e*2.3),At(t)*17.2),Tn.rotation.y=-t-St/2,Tn.rotation.z=At(e*2)*.024;let n=[];if(dr===-1){let s=dn(0,3.18,.15).project(Ut),r=dn(0,.04,.15).project(Ut);n.push({person:!0,x:(1+s.x)*innerWidth/2-30,y:(1-s.y)*innerHeight/2,h:Math.max(59,(s.y-r.y)*innerHeight/2+39)})}Dc.forEach((s,r)=>{let[,,o,a,,c]=ms[s.place];Ui.set(o,c+.38,a).project(Ut);let l=(1+Ui.x)*innerWidth/2,h=(1-Ui.y)*innerHeight/2;if(s.hidden=dr>=0||Ui.z>1||l<16||l>innerWidth-16||h<80||h>innerHeight-100,s.hidden)return;let u=s.offsetWidth,d=s.offsetHeight,f=innerWidth<510&&s.place>1&&Math.abs(l-innerWidth/2)>55?Math.sign(l-innerWidth/2)*17:0,g=Math.max(6,Math.min(innerWidth-6-u,l-u/2+f)),_=h-d-5;for(let m of n)Math.abs(g+u/2-m.x-(m.person?30:u/2))<(m.person?u/2+28:u+6)&&_+d+7>m.y&&_<m.y+(m.h||d)+7&&(_=m.y-d-12);const nearControl=_<116 && jy.some(control=>{
+    const rect=control.getBoundingClientRect();
+    return _<rect.bottom+5 && _+d+6>rect.top && g<rect.right+5 && g+u>rect.left-5;
+  });
+  const tip=Math.max(9,Math.min(u-9,l-g));
+  s.style.setProperty('--pin-tip',tip+'px');
+  if(nearControl||_<54||_>innerHeight-115){s.hidden=!0;return}n.push({x:g,y:_,w:u,h:d}),s.style.transform="translate("+g+"px,"+_+"px)"}),ev(n),ti.render(rn,Ut)}sn("#notice").hidden=!0;requestAnimationFrame(hp);})();
 </script><!-- Maomao images, https://github.com/sylviameng4-star/-Golden-Retriever-codex-pets
 MIT License
 
@@ -4880,6 +5072,754 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
+<script>(() => {
+  const strings = {
+ "我在 GitHub 上发现了一个可以自由探索的": [
+  "我在 GitHub 上發現了一個可以自由探索的",
+  "On GitHub, I found an open-source"
+ ],
+ "3D 作品集开源项目": [
+  "3D 作品集開源項目",
+  "interactive 3D portfolio"
+ ],
+ "。借助": [
+  "。借助",
+  ". With"
+ ],
+ "，我研究了它的代码结构和交互逻辑，并以此为起点，重新设计了属于自己的海滨小镇。": [
+  "，我研究了它的代碼結構和交互邏輯，並以此為起點，重新設計了屬於自己的海濱小鎮。",
+  ", I explored its code and interactions, then used what I learned to design my own seaside town."
+ ],
+ "Codex（6.3 Astra）": [
+  "Codex（6.3 Astra）",
+  "Codex (6.3 Astra)"
+ ],
+ "点开毛毛就能记下计划、修改任务、勾选完成，误删了也能撤销。没做完的事会保留下来，过去的任务也可以随时翻看。": [
+  "點開毛毛就能記下計劃、修改任務、勾選完成，誤刪了也能撤銷。沒做完的事會保留下來，過去的任務也可以隨時翻看。",
+  "Open MaoMao to add plans, edit tasks and mark them complete. Deleted items can be restored, unfinished tasks stay visible, and past tasks remain available."
+ ],
+ "授权连接 Mac 日历后，毛毛会把当天的日程和待办放在一起。你在毛毛里新建的任务，也会出现在日历的「毛毛待办」中。": [
+  "授權連接 Mac 日曆後，毛毛會把當天的日程和待辦放在一起。你在毛毛里新建的任務，也會出現在日曆的「毛毛待辦」中。",
+  "Once connected to Mac Calendar, MaoMao brings your schedule and tasks together. Tasks created in MaoMao also appear in the “MaoMao Tasks” calendar."
+ ],
+ "开启辅助功能权限后，毛毛会从 Mac 的「天气」读取当地天气，给出穿衣建议，再提醒你看看今天的计划。出门前也可以手动刷新天气。": [
+  "開啓輔助功能權限後，毛毛會從 Mac 的「天氣」讀取當地天氣，給出穿衣建議，再提醒你看看今天的計劃。出門前也可以手動刷新天氣。",
+  "With accessibility permission, MaoMao reads local weather from the Mac Weather app, suggests what to wear and reminds you to check your plan. You can refresh the weather before heading out."
+ ],
+ "在 Mac 上使用 Codex 时，点开毛毛就能看到正在进行的任务和最近完成的三项工作。进度有变化时，卡片会自动更新。": [
+  "在 Mac 上使用 Codex 時，點開毛毛就能看到正在進行的任務和最近完成的三項工作。進度有變化時，卡片會自動更新。",
+  "When you use Codex on Mac, open MaoMao to see active tasks and the three most recently completed items. Cards update when progress changes."
+ ],
+ "在 Chrome 登录 Outlook 网页版并配置 Codex 自动任务后，毛毛会叼着信送来重点邮件摘要。点标题就能读原文，另行配置后也可以手动刷新邮箱。": [
+  "在 Chrome 登錄 Outlook 網頁版並配置 Codex 自動任務後，毛毛會叼著信送來重點郵件摘要。點標題就能讀原文，另行配置後也可以手動刷新郵箱。",
+  "After signing in to Outlook in Chrome and setting up a Codex automation, MaoMao brings summaries of important emails. Click a title to read the original, or configure a manual refresh."
+ ],
+ "待办和设置保存在本机。你可以修改城市、时区和邮箱，也可以在开发菜单中预览、保存或撤销布局调整，导入或导出布局配置。": [
+  "待辦和設置保存在本機。你可以修改城市、時區和郵箱，也可以在開發菜單中預覽、保存或撤銷佈局調整，導入或導出佈局配置。",
+  "Tasks and settings stay on this Mac. You can change the city, time zone and email, preview, save or undo layout changes in the developer menu, and import or export layout settings."
+ ],
+ "造岛日记": [
+  "造島日記",
+  "Island Diary"
+ ],
+ "这座小岛是怎么诞生的？": [
+  "這座小島是怎麼誕生的？",
+  "How I built this island"
+ ],
+ "从一个开源项目开始": [
+  "從一個開源項目開始",
+  "Starting with open source"
+ ],
+ "给我的经历规划一张地图": [
+  "給我的經歷規劃一張地圖",
+  "Mapping my story"
+ ],
+ "把自己变成 3D 岛主": [
+  "把自己變成 3D 島主",
+  "A miniature me in 3D"
+ ],
+ "让小岛动起来": [
+  "讓小島動起來",
+  "Bringing the island to life"
+ ],
+ "造岛工具清单": [
+  "造島工具清單",
+  "Tools I used"
+ ],
+ "制作环节": [
+  "製作環節",
+  "Process"
+ ],
+ "使用工具": [
+  "使用工具",
+  "Tools"
+ ],
+ "你已在作品中": [
+  "你已在作品中",
+  "You’re here"
+ ],
+ "去灯塔翻阅造岛日记 →": [
+  "去燈塔翻閱造島日記 →",
+  "Read the Island Diary →"
+ ],
+ "教育背景": [
+  "教育背景",
+  "Education"
+ ],
+ "主修课程": [
+  "主修課程",
+  "Selected courses"
+ ],
+ "职场通讯社": [
+  "職場通訊社",
+  "The Career Post"
+ ],
+ "实习特刊": [
+  "實習特刊",
+  "INTERNSHIPS"
+ ],
+ "工业和信息化部": [
+  "工業和信息化部",
+  "Ministry of Industry and Information Technology"
+ ],
+ "海外社媒运营": [
+  "海外社媒運營",
+  "International Social Media"
+ ],
+ "作为一个学习新闻学和新媒体的文科生，我一直很好奇，借助 AI，我能把自己的想象变成多真实的东西？": [
+  "作為一個學習新聞學和新媒體的文科生，我一直很好奇，借助 AI，我能把自己的想象變成多真實的東西？",
+  "Studying journalism and new media, I kept wondering how close AI could bring me to the world I imagined."
+ ],
+ "于是，我决定给自己造一座小岛。": [
+  "於是，我決定給自己造一座小島。",
+  "So I decided to build an island of my own."
+ ],
+ "最初，我想按照北京、上海、香港三座城市讲述自己的成长轨迹。后来，我更希望你能通过不同的身份认识我。": [
+  "最初，我想按照北京、上海、香港三座城市講述自己的成長軌跡。後來，我更希望你能通過不同的身份認識我。",
+  "At first, I wanted to tell my story through Beijing, Shanghai and Hong Kong. Later, I wanted you to meet me through different sides of who I am."
+ ],
+ "经过几轮设计迭代，岛上最终留下了三座建筑，分别收藏我的实习经历、AI 作品和摄影作品。而岛中央，站着一个小小的我。": [
+  "經過幾輪設計迭代，島上最終留下了三座建築，分別收藏我的實習經歷、AI 作品和攝影作品。而島中央，站著一個小小的我。",
+  "After several design iterations, three buildings remained on the island. They hold my internships, AI work and photography, while a small version of me stands at the center."
+ ],
+ "从真人照片出发，我用 Higgsfield 生成人物形象和三视图，通过 Meshy 完成三维建模，再借助 Blender 精修模型、调整材质，将模型面数减少约 70%，最终接入网页。": [
+  "從真人照片出發，我用 Higgsfield 生成人物形象和三視圖，通過 Meshy 完成三維建模，再借助 Blender 精修模型、調整材質，將模型面數減少約 70%，最終接入網頁。",
+  "I started with a photo of myself. I used Higgsfield to create a character and three reference views, then built the 3D model in Meshy. In Blender, I refined the materials and cut the polygon count by about 70% before adding the model to the site."
+ ],
+ "通过 Vibe Coding，我和 Codex 一起实现了地图旋转、自由缩放、建筑点击、镜头切换和场景动效。": [
+  "通過 Vibe Coding，我和 Codex 一起實現了地圖旋轉、自由縮放、建築點擊、鏡頭切換和場景動效。",
+  "Through vibe coding, Codex and I built map rotation, free zoom, clickable buildings, camera transitions and scene motion."
+ ],
+ "从视觉风格到交互细节，从建筑布局到人物表情，在一次次预览、反馈和修改中，小岛逐渐有了现在的样子。": [
+  "從視覺風格到交互細節，從建築佈局到人物表情，在一次次預覽、回饋和修改中，小島逐漸有了現在的樣子。",
+  "With each round of feedback, I adjusted details as small as my character’s expression and as large as the layout of the town. Gradually, the island took shape."
+ ],
+ "这座小岛本身，也是我的一件作品。": [
+  "這座小島本身，也是我的一件作品。",
+  "This island is a work of mine in its own right."
+ ],
+ "它记录着一个文科生如何借助 AI，把脑海里的想象一步步变成可以亲手体验的产品。": [
+  "它記錄著一個文科生如何借助 AI，把腦海裡的想象一步步變成可以親手體驗的產品。",
+  "It records how a liberal arts student used AI to turn an idea into something people can actually experience."
+ ],
+ "毛毛桌宠": [
+  "毛毛桌寵",
+  "MaoMao"
+ ],
+ "重新加载": [
+  "重新加載",
+  "Reload"
+ ],
+ "嗨，我是毛毛！": [
+  "嗨，我是毛毛！",
+  "Hi, I’m MaoMao!"
+ ],
+ "摸摸头": [
+  "摸摸頭",
+  "Pet MaoMao"
+ ],
+ "一起工作": [
+  "一起工作",
+  "Work together"
+ ],
+ "完成任务": [
+  "完成任務",
+  "Finish a task"
+ ],
+ "你现在逛的这座小岛，也是我的一件作品。我把实习经历、AI 作品和照片安放在三座建筑里，让你自己决定从哪里认识我。": [
+  "你現在逛的這座小島，也是我的一件作品。我把實習經歷、AI 作品和照片安放在三座建築里，讓你自己決定從哪裡認識我。",
+  "The island you are exploring is also one of my works. I placed my internships, AI work and photographs in three buildings so you can choose where to meet me first."
+ ],
+ "SYLVIA’S TOWN　/　岛主名片": [
+  "SYLVIA’S TOWN　/　島主名片",
+  "SYLVIA’S TOWN / ABOUT ME"
+ ],
+ "蒙思羽": [
+  "蒙思羽",
+  "Meng Siyu"
+ ],
+ "岛上人物模型《Daisy Daydream》": [
+  "島上人物模型《Daisy Daydream》",
+  "Island character model “Daisy Daydream”"
+ ],
+ "· Blender 精修 ·": [
+  "· Blender 精修 ·",
+  "· refined in Blender ·"
+ ],
+ "奇想制作社": [
+  "奇想製作社",
+  "Wonder Atelier"
+ ],
+ "‹ 桌面": [
+  "‹ 桌面",
+  "‹ Back"
+ ],
+ "原站 ↗": [
+  "原站 ↗",
+  "Visit ↗"
+ ],
+ "一张学生证，在内地、香港和澳门能享受哪些优惠？Perkly 从 3,399 条原始记录中整理出 1,848 条学生权益信息，让你按地区比较优惠，查看申请条件、所需证明和原始出处。": [
+  "一張學生證，在內地、香港和澳門能享受哪些優惠？Perkly 從 3,399 條原始記錄中整理出 1,848 條學生權益信息，讓你按地區比較優惠，查看申請條件、所需證明和原始出處。",
+  "What student benefits are available across mainland China, Hong Kong and Macao? Perkly organizes 1,848 benefits from 3,399 raw records, with regional comparisons, eligibility, required documents and sources."
+ ],
+ "从一颗键帽开始，搭配一整张桌面。PLAY YOUR OWN 让你为键盘、鼠标、耳机和主机挑选配置、配色与图案，旋转 3D 模型看效果，再到灵感社区看看别人的搭配。": [
+  "從一顆鍵帽開始，搭配一整張桌面。PLAY YOUR OWN 讓你為鍵盤、鼠標、耳機和主機挑選配置、配色與圖案，旋轉 3D 模型看效果，再到靈感社區看看別人的搭配。",
+  "Start with one keycap and build an entire desk. PLAY YOUR OWN lets you choose configurations, colors and patterns for your keyboard, mouse, headphones and computer, preview a 3D model, and browse community setups."
+ ],
+ "macOS 15+ · 独立开发 · 源码预览版": [
+  "macOS 15+ · 獨立開發 · 源碼預覽版",
+  "macOS 15+ · Independent development · Source preview"
+ ],
+ "毛毛": [
+  "毛毛",
+  "MaoMao"
+ ],
+ "毛毛是我独立开发的一只 Mac 桌面小金毛。它会摇着尾巴陪你敲键盘，帮你记下待办、查看日程、跟进 Codex 的工作进度。每当你勾掉一件任务，它就举起两只爪子，和你击掌庆祝。": [
+  "毛毛是我獨立開發的一隻 Mac 桌面小金毛。它會搖著尾巴陪你敲鍵盤，幫你記下待辦、查看日程、跟進 Codex 的工作進度。每當你勾掉一件任務，它就舉起兩只爪子，和你擊掌慶祝。",
+  "MaoMao is a golden retriever desktop companion I developed independently for Mac. It keeps you company while you type, tracks tasks, checks your calendar and follows Codex progress. Whenever you complete a task, it raises both paws for a high five."
+ ],
+ "点一下毛毛，看看今天还有什么事": [
+  "點一下毛毛，看看今天還有什麼事",
+  "Click MaoMao to see today’s plans"
+ ],
+ "陪伴与活力": [
+  "陪伴與活力",
+  "Companionship and energy"
+ ],
+ "毛毛会悬浮在桌面上，陪得越久，活力就越低。喂它吃点狗粮、摸摸它的头，都能补充活力。到了新的一天，活力会自动回满。": [
+  "毛毛會懸浮在桌面上，陪得越久，活力就越低。餵它吃點狗糧、摸摸它的頭，都能補充活力。到了新的一天，活力會自動回滿。",
+  "MaoMao floats on your desktop and gradually loses energy as it stays with you. Feed it or pet its head to restore energy. It refills at the start of a new day."
+ ],
+ "今日待办": [
+  "今日待辦",
+  "Today’s tasks"
+ ],
+ "日历双向同步": [
+  "日曆雙向同步",
+  "Two-way calendar sync"
+ ],
+ "Codex 工作进度": [
+  "Codex 工作進度",
+  "Codex progress"
+ ],
+ "中午 12 点 · 天气与计划": [
+  "中午 12 點 · 天氣與計劃",
+  "12 noon · Weather and plans"
+ ],
+ "傍晚 6 点 · 重点邮件": [
+  "傍晚 6 點 · 重點郵件",
+  "6 pm · Important emails"
+ ],
+ "字节跳动": [
+  "字節跳動",
+  "ByteDance"
+ ],
+ "行业运营": [
+  "行業運營",
+  "Industry Operations"
+ ],
+ "围绕男装红人及潮牌商家的经营增长，参与经营监测、618 前置筹备与招商线索挖掘，承接售后满意度专题，通过指标拆解、问题排查及进度管理，为重点商家跟进和团队经营决策提供支持。": [
+  "圍繞男裝紅人及潮牌商家的經營增長，參與經營監測、618 前置籌備與招商線索挖掘，承接售後滿意度專題，通過指標拆解、問題排查及進度管理，為重點商家跟進和團隊經營決策提供支持。",
+  "I tracked sales for menswear creators and streetwear brands, helped prepare for the 618 shopping festival and identified prospective merchants. For an after-sales satisfaction study, I analyzed the metrics, investigated problems and tracked follow-up work with key merchants."
+ ],
+ "东方甄选": [
+  "東方甄選",
+  "East Buy"
+ ],
+ "电商运营": [
+  "電商運營",
+  "E-commerce Operations"
+ ],
+ "负责东方甄选 APP 日用品类外链产品运营，通过专场商品管理、文旅直播运营、数据复盘等方式推动品类 GMV 增长，参与日用品类专场贡献 GMV 414.55W，云南文旅专场贡献 GMV 32.6W+。": [
+  "負責東方甄選 APP 日用品類外鏈產品運營，通過專場商品管理、文旅直播運營、數據復盤等方式推動品類 GMV 增長，參與日用品類專場貢獻 GMV 414.55W，雲南文旅專場貢獻 GMV 32.6W+。",
+  "I managed external product listings for everyday essentials in the East Buy app. I selected products for special events, supported travel livestreams and reviewed sales data. The essentials event generated RMB 4,145,500 in gross merchandise value, and the Yunnan travel event generated over RMB 326,000."
+ ],
+ "内容运营（AI 产品）": [
+  "內容運營（AI 產品）",
+  "Content Operations · AI Products"
+ ],
+ "负责字节 AI 资讯产品 Sparkle 内测阶段产品运营，围绕用户增长、内容质量优化、AI 流程自动化推动产品迭代；后参与 Coze 首页 AI 内容 Feed 建设，通过内容生态优化探索 AI 产品用户增长路径，推动 Sparkle 内测阶段 DAU 达 4000+。": [
+  "負責字節 AI 資訊產品 Sparkle 內測階段產品運營，圍繞用戶增長、內容質量優化、AI 流程自動化推動產品迭代；後參與 Coze 首頁 AI 內容 Feed 建設，通過內容生態優化探索 AI 產品用戶增長路徑，推動 Sparkle 內測階段 DAU 達 4000+。",
+  "I worked on user growth, content quality and AI workflow automation for Sparkle, ByteDance’s AI news app. We reached over 4,000 daily active users during the closed beta. I later helped build the AI content feed on Coze’s homepage and explored how a better mix of content could attract new users."
+ ],
+ "搜狐": [
+  "搜狐",
+  "Sohu"
+ ],
+ "新媒体运营": [
+  "新媒體運營",
+  "Social Media Operations"
+ ],
+ "负责搜狐招聘官方账号的内容生产与用户互动，通过内容种草、企业文化传播、UGC 激励、员工活动策划等方式，提升雇主品牌影响力，春招帖文浏览量突破 1w+，互动量超过 1k+。": [
+  "負責搜狐招聘官方帳號的內容生產與用戶互動，通過內容種草、企業文化傳播、UGC 激勵、員工活動策劃等方式，提升雇主品牌影響力，春招帖文瀏覽量突破 1w+，互動量超過 1k+。",
+  "I created posts and engaged with followers on Sohu’s official recruiting account. I shared stories about company culture, encouraged user submissions and helped plan employee events. Our spring recruiting posts drew over 10,000 views and 1,000 interactions."
+ ],
+ "负责工信部海外社媒账号的内容策划与制作，围绕中国制造、低空经济、人工智能等热点，通过短视频创作、AI 海报设计等方式，提升中国工业科技成果的国际传播力，助力 Twitter 账号日均浏览量从 50+ 提升至 4w+，单条视频海外浏览量突破 12w，国内播放量突破 162w。": [
+  "負責工信部海外社媒帳號的內容策劃與製作，圍繞中國製造、低空經濟、人工智能等熱點，通過短視頻創作、AI 海報設計等方式，提升中國工業科技成果的國際傳播力，助力 Twitter 帳號日均瀏覽量從 50+ 提升至 4w+，單條視頻海外瀏覽量突破 12w，國內播放量突破 162w。",
+  "I made short videos and AI-assisted posters about Chinese manufacturing, low-altitude aviation and AI for the ministry’s international social channels. Average daily views on Twitter rose from 50+ to 40,000+. One video drew over 120,000 views abroad and 1.62 million views in China."
+ ],
+ "Sylvia’s Town · Sylvia 的小岛": [
+  "Sylvia’s Town · Sylvia 的小島",
+  "Sylvia’s Town · My Island"
+ ],
+ "蒙思羽　/　我的海滨小镇": [
+  "蒙思羽　/　我的海濱小鎮",
+  "Meng Siyu / My seaside town"
+ ],
+ "↺　全镇视角": [
+  "↺　全鎮視角",
+  "↺  Town view"
+ ],
+ "正在抵达海滨小镇…": [
+  "正在抵達海濱小鎮…",
+  "Arriving at the island…"
+ ],
+ "正在驶向 Sylvia 的小镇…": [
+  "正在駛向 Sylvia 的小鎮…",
+  "Sailing to Sylvia’s Town…"
+ ],
+ "点人物看介绍　/　拖动环顾　/　滚轮或双指缩放": [
+  "點人物看介紹　/　拖動環顧　/　滾輪或雙指縮放",
+  "Meet Sylvia · Drag to rotate · Scroll or pinch to zoom"
+ ],
+ "关于我": [
+  "關於我",
+  "About"
+ ],
+ "实习经历": [
+  "實習經歷",
+  "Career"
+ ],
+ "AI 作品集": [
+  "AI 作品集",
+  "AI Work"
+ ],
+ "摄影作品": [
+  "攝影作品",
+  "Photos"
+ ],
+ "从北京到香港，从新闻学到新媒体，": [
+  "從北京到香港，從新聞學到新媒體，",
+  "From Beijing to Hong Kong, from journalism to new media,"
+ ],
+ "我一直在寻找更多理解世界、表达自己的方式。": [
+  "我一直在尋找更多理解世界、表達自己的方式。",
+  "I keep finding new ways to understand the world and express myself."
+ ],
+ "中央民族大学": [
+  "中央民族大學",
+  "Minzu University of China"
+ ],
+ "新闻学": [
+  "新聞學",
+  "Journalism"
+ ],
+ "学士": [
+  "學士",
+  "Bachelor’s degree"
+ ],
+ "媒介经营与管理、": [
+  "媒介經營與管理、",
+  "Media Management,"
+ ],
+ "影视后期、": [
+  "影視後期、",
+  "Film and Video Post-production,"
+ ],
+ "国际新闻编译、": [
+  "國際新聞編譯、",
+  "International News Editing and Translation,"
+ ],
+ "网络新媒体导论、": [
+  "網絡新媒體導論、",
+  "Introduction to Digital Media,"
+ ],
+ "电脑设计基础": [
+  "電腦設計基礎",
+  "Fundamentals of Computer Design"
+ ],
+ "香港城市大学": [
+  "香港城市大學",
+  "City University of Hong Kong"
+ ],
+ "传播与新媒体（Data 分支）": [
+  "傳播與新媒體（Data 分支）",
+  "Communication and New Media (Data Track)"
+ ],
+ "硕士": [
+  "碩士",
+  "Master’s degree"
+ ],
+ "媒体数据挖掘、": [
+  "媒體數據挖掘、",
+  "Media Data Mining,"
+ ],
+ "广告制作与管理、": [
+  "廣告製作與管理、",
+  "Advertising Production and Management,"
+ ],
+ "互联网通信": [
+  "互聯網通信",
+  "Internet Communications"
+ ],
+ "（国家部委）": [
+  "（國家部委）",
+  "National ministry"
+ ],
+ "再摸摸我吧！": [
+  "再摸摸我吧！",
+  "One more pat?"
+ ],
+ "完成啦，击个掌！": [
+  "完成啦，擊個掌！",
+  "High five!"
+ ],
+ "我陪你一起敲键盘。": [
+  "我陪你一起敲鍵盤。",
+  "Let’s type together!"
+ ],
+ "拾光写真社": [
+  "拾光寫真社",
+  "Photo Studio"
+ ],
+ "这里收藏着我用镜头记录的世界。": [
+  "這裡收藏著我用鏡頭記錄的世界。",
+  "The world through my lens."
+ ],
+ "当前浏览器无法显示 3D 地图，请从下方选择内容。": [
+  "當前瀏覽器無法顯示 3D 地圖，請從下方選擇內容。",
+  "This browser can’t show the 3D map. Choose a section below."
+ ],
+ "此浏览器无法显示 3D 地图，仍可在下方查看实习经历和造岛日记。": [
+  "此瀏覽器無法顯示 3D 地圖，仍可在下方查看實習經歷和造島日記。",
+  "This browser can’t show the 3D map. Choose a section below."
+ ],
+ "上一张": [
+  "上一張",
+  "Previous photo"
+ ],
+ "下一张": [
+  "下一張",
+  "Next photo"
+ ],
+ "重新载入网站": [
+  "重新載入網站",
+  "Reload site"
+ ],
+ "认识 Sylvia": [
+  "認識 Sylvia",
+  "Meet Sylvia"
+ ],
+ "小镇导览": [
+  "小鎮導覽",
+  "Town navigation"
+ ],
+ "关闭大图": [
+  "關閉大圖",
+  "Close photo"
+ ],
+ "坐在桌边的毛毛": [
+  "坐在桌邊的毛毛",
+  "MaoMao sitting at a desk"
+ ],
+ "查看大图": [
+  "查看大圖",
+  "View photo"
+ ],
+ "返回小镇": [
+  "返回小鎮",
+  "Back to town"
+ ],
+ "五段实习经历": [
+  "五段實習經歷",
+  "Five internships"
+ ],
+ "拉远": [
+  "拉遠",
+  "Zoom out"
+ ],
+ "拉近": [
+  "拉近",
+  "Zoom in"
+ ],
+ "中央民族大学校徽": [
+  "中央民族大學校徽",
+  "Minzu University of China logo"
+ ],
+ "放大预览": [
+  "放大預覽",
+  "Expand preview"
+ ],
+ "中华人民共和国工业和信息化部": [
+  "中華人民共和國工業和信息化部",
+  "Ministry of Industry and Information Technology of China"
+ ],
+ "本地时间": [
+  "本地時間",
+  "Local time"
+ ],
+ "关闭造岛日记，返回小镇": [
+  "關閉造島日記，返回小鎮",
+  "Close the diary and return to town"
+ ],
+ "实习时间线": [
+  "實習時間線",
+  "Internship timeline"
+ ],
+ "Sylvia 坐在校园长椅上，手里拿着毕业帽": [
+  "Sylvia 坐在校園長椅上，手裡拿著畢業帽",
+  "Sylvia on a campus bench holding her graduation cap"
+ ],
+ "返回桌面": [
+  "返回桌面",
+  "Back to desktop"
+ ],
+ "关闭拾光写真社，返回小镇": [
+  "關閉拾光寫真社，返回小鎮",
+  "Close the gallery and return to town"
+ ],
+ "关闭奇想制作社，返回小镇": [
+  "關閉奇想製作社，返回小鎮",
+  "Close the studio and return to town"
+ ],
+ "摸摸毛毛": [
+  "摸摸毛毛",
+  "Pet MaoMao"
+ ],
+ "造岛日记正文": [
+  "造島日記正文",
+  "Island Diary"
+ ],
+ "关闭职场通讯社，返回小镇": [
+  "關閉職場通訊社，返回小鎮",
+  "Close The Career Post and return to town"
+ ],
+ "香港城市大学标识": [
+  "香港城市大學標識",
+  "City University of Hong Kong logo"
+ ],
+ "还原窗口": [
+  "還原窗口",
+  "Restore window"
+ ],
+ "预览打不开？点击右上角「原站 ↗」": [
+  "預覽打不開？點擊右上角「原站 ↗」",
+  "Preview not loading? Choose “Visit ↗” above."
+ ],
+ "查看毛毛的 GitHub 仓库": [
+  "查看毛毛的 GitHub 倉庫",
+  "View MaoMao on GitHub"
+ ],
+ "Perkly　/　PLAY YOUR OWN　/　毛毛桌宠": [
+  "Perkly　/　PLAY YOUR OWN　/　毛毛桌寵",
+  "Perkly / PLAY YOUR OWN / MaoMao"
+ ],
+ "放大查看第 {n} 张照片": [
+  "放大查看第 {n} 張照片",
+  "Enlarge photo {n}"
+ ],
+ "第 {n} 张照片": [
+  "第 {n} 張照片",
+  "Photo {n}"
+ ],
+ "正在连接 {n}…": [
+  "正在連接 {n}…",
+  "Connecting to {n}…"
+ ],
+ "在新标签页访问 {n}": [
+  "在新標籤頁訪問 {n}",
+  "Open {n} in a new tab"
+ ],
+ "{n} 在线预览": [
+  "{n} 在線預覽",
+  "{n} live preview"
+ ]
+};
+  const key = 'sylvia-locale';
+  const locales = ['zh-CN', 'zh-TW', 'en'];
+  let locale = 'zh-CN';
+  try {
+    const saved = localStorage.getItem(key);
+    if (locales.includes(saved)) locale = saved;
+  } catch {}
+  const compact = matchMedia('(max-width: 600px)');
+  const patterns = [
+    [/^放大查看第 (\d+) 张照片$/, '放大查看第 {n} 张照片'],
+    [/^第 (\d+) 张照片$/, '第 {n} 张照片'],
+    [/^正在连接 (.+)…$/, '正在连接 {n}…'],
+    [/^在新标签页访问 (.+)$/, '在新标签页访问 {n}'],
+    [/^(.+) 在线预览$/, '{n} 在线预览']
+  ];
+  function translate(source, context = '') {
+    if (locale === 'zh-CN') return source;
+    const original = source.trim();
+    const english = locale === 'en';
+    const index = english ? 1 : 0;
+    let label = strings[original]?.[index];
+    if (label === undefined) {
+      for (const [pattern, template] of patterns) {
+        const match = original.match(pattern);
+        if (match) {
+          label = strings[template][index].replace('{n}', match[1]);
+          break;
+        }
+      }
+    }
+    if (english) {
+      if (context === 'nav' && original === '造岛日记') label = 'Diary';
+      if (context === 'pin' && compact.matches) {
+        label = ({'职场通讯社':'Career Post','奇想制作社':'AI Studio','拾光写真社':'Photos','造岛日记':'Diary'})[original] || label;
+      }
+      if (context === 'sign') label = ({'职场通讯社':'Career Post','奇想制作社':'AI Studio','拾光写真社':'Photo Studio'})[original] || label;
+      if (context === 'press-title') label = 'Internship History';
+      if (context === 'intro' || original.endsWith('、')) label += ' ';
+      if (context === 'hint' && compact.matches && original.startsWith('点人物')) label = 'Tap Sylvia · Drag to rotate · Pinch to zoom';
+    }
+    return label === undefined ? source : source.replace(original, () => label);
+  }
+
+  // Keep the original for every label, even when an app replaces it after opening.
+  const records = new WeakMap();
+  function localize(node, attr) {
+    const value = attr ? node.getAttribute(attr) : node.nodeValue;
+    if (!value) return;
+    const entries = records.get(node);
+    const last = entries?.[attr];
+    const source = last && last.output === value ? last.source : value;
+    if (!/[一-鿿（]/.test(source)) return;
+    let context = '';
+    if (!attr) {
+      const el = node.parentElement;
+      if (!el || el.closest('script,style,#language-switcher')) return;
+      if (el.closest('#pins')) context = 'pin';
+      else if (el.closest('nav')) context = 'nav';
+      else if (el.matches('.bio-intro > span')) context = 'intro';
+      else context = el.id;
+    }
+    const output = translate(source, context);
+    const fields = entries || {};
+    fields[attr] = {source, output};
+    if (!entries) records.set(node, fields);
+    if (value === output) return;
+    if (attr) node.setAttribute(attr, output);
+    else node.nodeValue = output;
+  }
+  const attrs = ['alt', 'title', 'aria-label'];
+  function render(root) {
+    const visit = node => {
+      if (node.nodeType === 3) localize(node);
+      if (node.nodeType === 1) for (const attr of attrs) localize(node, attr);
+    };
+    visit(root);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) visit(walker.currentNode);
+  }
+  const live = new MutationObserver(changes => {
+    for (const change of changes) {
+      if (change.type === 'attributes') localize(change.target, change.attributeName);
+      else if (change.type === 'characterData') localize(change.target);
+      else for (const added of change.addedNodes) render(added);
+    }
+  });
+  const switcher = document.querySelector('#language-switcher');
+  function apply() {
+    live.disconnect();
+    document.documentElement.lang = locale;
+    render(document.querySelector('title'));
+    for (const el of document.querySelectorAll('header,footer,#pins,#zoom,#person,#notice,dialog,#arrival-copy')) render(el);
+    for (const button of switcher.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.locale === locale));
+      button.classList.toggle('active', button.dataset.locale === locale);
+    }
+    switcher.setAttribute('aria-label', {'zh-CN':'语言','zh-TW':'語言',en:'Language'}[locale]);
+    const reset = document.querySelector('#reset');
+    reset.setAttribute('aria-label', translate('↺　全镇视角').slice(1).trim());
+    reset.title = reset.getAttribute('aria-label');
+    window.dispatchEvent(new CustomEvent('town-language', {detail:translate}));
+    for (const el of document.querySelectorAll('#hint,#atelier,#photos,#photo-viewer')) {
+      live.observe(el, {subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
+    }
+  }
+  for (const button of switcher.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      locale = button.dataset.locale;
+      try {localStorage.setItem(key,locale)} catch {}
+      apply();
+    });
+  }
+  compact.addEventListener('change', apply);
+  function installArrivalScreen() {
+    const screen = document.createElement('div');
+    screen.id = 'arrival-screen';
+    screen.setAttribute('role', 'status');
+    screen.innerHTML = `
+      <div class="arrival-sky" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="arrival-content">
+        <div class="arrival-boat" aria-hidden="true">⛵</div>
+        <div class="arrival-title">Sylvia’s Town</div>
+        <div id="arrival-copy">正在驶向 Sylvia 的小镇…</div>
+        <div class="arrival-progress"><span></span></div>
+        <div class="arrival-percent">0%</div>
+      </div>`;
+    document.body.append(screen);
+    const bar = screen.querySelector('.arrival-progress span');
+    const percent = screen.querySelector('.arrival-percent');
+    const started = performance.now();
+    const duration = 2800;
+    const tick = now => {
+      const p = Math.min(1, (now - started) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      if (bar) bar.style.transform = `scaleX(${eased})`;
+      if (percent) percent.textContent = `${Math.round(eased * 100)}%`;
+      if (p < 1) requestAnimationFrame(tick);
+      else {
+        screen.classList.add('arrived');
+        setTimeout(() => screen.remove(), 1000);
+      }
+    };
+    requestAnimationFrame(tick);
+  }
+
+  window.__sylviaArrivalStep = (now, camera, controls, target) => {
+    const a = window.__sylviaArrivalState || (window.__sylviaArrivalState = {});
+    if (a.done || !camera || !controls || !target) return;
+    if (!a.started) {
+      a.started = now;
+      a.to = camera.position.clone();
+      a.from = camera.position.clone().set(0, 18, 48);
+      controls.target.copy(target);
+    }
+    const p = Math.min(1, (now - a.started) / 2800);
+    const e = p * p * (3 - 2 * p);
+    camera.position.lerpVectors(a.from, a.to, e);
+    controls.target.copy(target);
+    if (p >= 1) a.done = true;
+  };
+
+  installArrivalScreen();
+  apply();
+})();
+</script>
 </body></html>
 
 <!--
